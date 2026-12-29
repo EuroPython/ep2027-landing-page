@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ep2027.europython.eu/sitemap.xml

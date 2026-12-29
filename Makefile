@@ -50,6 +50,8 @@ PREVIEW_SITE_URL ?= https://$(PREVIEW_NAME).ep-preview.click
 
 preview: RELEASES_DIR = $(VPS_PREVIEW_PATH)/$(PREVIEW_NAME)/releases
 preview: TARGET = $(RELEASES_DIR)/$(TIMESTAMP)
+# Previews must not be indexed: build.py adds a noindex tag when EP_PREVIEW=1.
+preview: export EP_PREVIEW = 1
 preview: build
 	$(REMOTE_CMD) "mkdir -p $(TARGET)"
 	rsync -avz --delete ./build/ $(VPS_USER)@$(VPS_HOST):$(TARGET)/

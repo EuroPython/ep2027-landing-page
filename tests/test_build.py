@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 from build import CONTENT, ROOT, build_all, render
 from config import load_config
@@ -75,6 +76,8 @@ def test_build_all_public_images_all_referenced(html):
     refs = set(_IMG_REF.findall(html))
     # The footer photo reels are hidden for now; their photos still count as used.
     refs |= {p.src for reel in load_reels(CONTENT / "reels.toml").values() for p in reel}
+    # The share image is linked by absolute URL, which _IMG_REF does not match.
+    refs.add(load_config(CONTENT / "config.toml").og_image)
     public = ROOT / "public"
     files = {str(p.relative_to(public)) for p in (public / "img").rglob("*") if p.is_file()}
 
@@ -87,6 +90,33 @@ def test_build_all_trailer_link_uses_configured_id(html):
     video_id = load_config(CONTENT / "config.toml").trailer_youtube_id
 
     assert f'href="https://www.youtube.com/watch?v={video_id}"' in html
+
+
+def test_build_all_plausible_script_uses_configured_domain(html):
+    domain = load_config(CONTENT / "config.toml").plausible_domain
+    src = "https://plausible.io/js/script.outbound-links.js"
+
+    assert f'<script defer data-domain="{domain}" src="{src}"></script>' in html
+
+
+@pytest.mark.parametrize(
+    "tag",
+    [
+        '<link rel="canonical" href="https://ep2027.europython.eu/">',
+        '<meta property="og:image" content="https://ep2027.europython.eu/img/og-image.jpg">',
+    ],
+)
+def test_build_all_head_has_absolute_url(html, tag):
+    assert tag in html
+
+
+def test_build_all_og_image_is_1200x630(build_dir):
+    og_image = load_config(CONTENT / "config.toml").og_image
+
+    with Image.open(build_dir / og_image) as image:
+        size = image.size
+
+    assert size == (1200, 630)
 
 
 @pytest.mark.parametrize("name", _PARTIALS)
