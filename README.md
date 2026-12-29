@@ -17,7 +17,7 @@ FORCE_DEPLOY=true make deploy   # publish to production (ep2027)
 
 - **Preview:** every PR from a branch in this repo publishes to `https://ep27-landing-<branch>.ep-preview.click` and comments the URL (`.github/workflows/preview.yml`).
 - **Deploy:** manual only (Actions → deploy → Run workflow) runs `make deploy FORCE_DEPLOY=true` (`.github/workflows/deploy.yml`); no deploy on push to `main` for now.
-- **Secrets:** `DEPLOY_SSH_KEY` (SSH key for `static.europython.eu`) and `COMMENT_TOKEN` (posts the PR comment).
+- **Secrets:** `DEPLOY_SSH_KEY` (SSH key for `static.europython.eu`). The PR comment uses the built-in `GITHUB_TOKEN`.
 
 ## Layout
 
