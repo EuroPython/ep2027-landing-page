@@ -1,4 +1,4 @@
-.PHONY: build clean server lint lint-size format type-check test watch dev preview
+.PHONY: build clean server lint lint-size format type-check test watch dev preview preview-url
 
 build:
 	uv run src/build.py
@@ -55,6 +55,9 @@ preview: build
 	rsync -avz --delete ./build/ $(VPS_USER)@$(VPS_HOST):$(TARGET)/
 	$(REMOTE_CMD) "cd $(RELEASES_DIR) && ln -snf $(TIMESTAMP) current"
 	@echo "Preview: $(PREVIEW_SITE_URL)"
+
+preview-url:
+	@echo $(PREVIEW_SITE_URL)
 
 ifeq ($(FORCE_DEPLOY), true)
 .PHONY: deploy
