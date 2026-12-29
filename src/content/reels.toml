@@ -1,0 +1,75 @@
+[[day]]
+src = "img/talks-main-stage.jpg"
+position = "78% center"
+
+[[day]]
+src = "img/tutorial-laptops-laughing.jpg"
+width = 549
+
+[[day]]
+src = "img/reel/day-sprint-laptops.jpg"
+
+[[day]]
+src = "img/hallway-conversation.jpg"
+position = "center 30%"
+
+[[day]]
+src = "img/reel/day-panel-mic.jpg"
+
+[[day]]
+src = "img/reel/day-pair-coding.jpg"
+
+[[day]]
+src = "img/community-booth.jpg"
+
+[[day]]
+src = "img/reel/day-speaker-whiteboard.jpg"
+
+[[day]]
+src = "img/reel/day-keynote-audience.jpg"
+
+[[day]]
+src = "img/reel/day-workshop-help.jpg"
+
+[[day]]
+src = "img/reel/day-attendee-thinking.jpg"
+
+[[day]]
+src = "img/reel/day-lunch-crowd.jpg"
+
+[[night]]
+src = "img/speakers-dinner-rooftop-dusk.jpg"
+
+[[night]]
+src = "img/social-bowling.jpg"
+
+[[night]]
+src = "img/reel/night-duo-smiling.jpg"
+
+[[night]]
+src = "img/social-pool-table.jpg"
+position = "42% center"
+
+[[night]]
+src = "img/reel/night-rooftop-wheel.jpg"
+
+[[night]]
+src = "img/social-pinball.jpg"
+
+[[night]]
+src = "img/reel/night-terrace-evening.jpg"
+
+[[night]]
+src = "img/social-shuffleboard.jpg"
+
+[[night]]
+src = "img/speakers-dinner-table.jpg"
+
+[[night]]
+src = "img/reel/night-lounge-chat.jpg"
+
+[[night]]
+src = "img/social-games-hall-crowd.jpg"
+
+[[night]]
+src = "img/speakers-dinner-rooftop-night.jpg"

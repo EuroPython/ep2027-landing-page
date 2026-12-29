@@ -1,0 +1,95 @@
+[[testimonials]]
+quote = "“I'm about to head home after a truly amazing experience at my first #EuroPython. I was honored to be able to share some stories, but more importantly I met a bunch of awesome people.”"
+name = "Mike Fiedler"
+initials = "MF"
+role = "First-time participant"
+url = "https://hachyderm.io/@miketheman/116956467542175008"
+source = "Mastodon, 21 July 2026"
+
+[[testimonials]]
+quote = "“Energising. Welcoming. Fulfilling. … I am proud of introducing the Hidden Disabilities Sunflower scheme to EuroPython this year.”"
+name = "Emma Cooke"
+initials = "EC"
+role = "Volunteer, Accessibility Team"
+url = "https://blog.europython.eu/humans-of-ep-emma/"
+source = "EuroPython blog interview, 17 October 2026"
+
+[[testimonials]]
+quote = "“Krakow and indeed Poland itself was a first for me, and I can report that the location was lovely. … My own talk was in the late morning, on Python Deployment, and I was very pleased–and somewhat surprised–that the room was completely full well before I started.”"
+name = "Will Vincent"
+initials = "WV"
+role = "Speaker"
+url = "https://wsvincent.com/europython-2026/"
+source = "Blog, 21 July 2026"
+
+[[testimonials]]
+quote = "“Given that I barely got any code written at the sprints (thanks, impromptu attrs sprinters, tho! ❤️) b/c I kept walking and talking and solving problems that otherwise take weeks to resolve, is a testament to how strong the attendance was.”"
+name = "Hynek Schlawack"
+initials = "HS"
+role = "Sprinter"
+url = "https://mastodon.social/@hynek/116958537840416629"
+source = "Mastodon, 21 July 2026"
+
+[[testimonials]]
+quote = "“I had a great time so far with a lot of amazing, informative, and insightful talks. I miss being there in person, so I am thankful that remote participation is an option.”"
+name = "cah42"
+initials = "C"
+role = "Remote participant"
+url = "https://rheinneckar.social/@cah42/116934450936846264"
+source = "Mastodon, 17 July 2026"
+
+[[testimonials]]
+quote = "“As always, it has been a wonderful experience: learning, sharing, and meeting old and new friends. ✨ Thank you also to Poland for the warm welcome, and it was great to visit beautiful Kraków for the first time. 🇵🇱”"
+name = "Paolo Melchiorre"
+initials = "PM"
+role = "First visit to Kraków"
+url = "https://fosstodon.org/@paulox/116948514937397978"
+source = "Mastodon, 19 July 2026"
+
+[[testimonials]]
+quote = "“It was a treat to be behind the scenes, supporting the open source community. Working with world-class speakers, supporting diversity and inclusion. Walking the walk 💚”"
+name = "Thibaud Colas"
+initials = "TC"
+role = "Volunteer"
+url = "https://fosstodon.org/@thibaudcolas/116924464219478075"
+source = "Mastodon, 15 July 2026"
+
+[[testimonials]]
+quote = "“What an incredible week at @europython 2026 in Kraków! 🐍🇵🇱 … Some personal highlights included meeting Guido, attending Core.py IRL, connecting with wonderful folks from the DSF, contributing during the sprints, and enjoying the many community social events.”"
+name = "Farhaan Bukhsh"
+initials = "FB"
+role = "Speaker and sprinter"
+url = "https://mastodon.social/@fhackdroid/116951383570527314"
+source = "Mastodon, 20 July 2026"
+
+[[testimonials]]
+quote = "“Leaving #EuroPython2026. Another amazing few days of learning, setting old friends, and meeting new ones. I spoke about decorators and volunteered as a session chair. Can't wait for next year.”"
+name = "Reuven M. Lerner"
+initials = "RL"
+role = "Speaker and session chair"
+url = "https://fosstodon.org/@Reuven/116936171613948313"
+source = "Mastodon, 17 July 2026"
+
+[[testimonials]]
+quote = "“#EuroPython was amazing 🇪🇺 🐍 I had the pleasure to give a talk about Python profilers … Huge thanks to the @europython.eu organizers and volunteers, looking forward to next year!”"
+name = "Jonathan Striebel"
+initials = "JS"
+role = "Speaker"
+url = "https://bsky.app/profile/jstriebel.bsky.social/post/3mqu5viifl22n"
+source = "Bluesky, 17 July 2026"
+
+[[testimonials]]
+quote = "“Big thank you to all the many people who were involved in organising #europython ! Amazing how many people volunteered to make this event happen and enable the sharing of knowledge around #python ❤️”"
+name = "Matthias Kirschner"
+initials = "MK"
+role = "Speaker"
+url = "https://mastodon.social/@kirschner/116936122631001305"
+source = "Mastodon, 17 July 2026"
+
+[[testimonials]]
+quote = "“That's a wrap for the conference part of #europython2026! Thanks to all the organizers and volunteers for spending so much time and effort on the event ❤️ Now it's time to recharge and then two more days of sprints 🏃\u200d♂️”"
+name = "Derk Weijers"
+initials = "DW"
+role = "Sprinter"
+url = "https://fosstodon.org/@derkweijers/116936395217966494"
+source = "Mastodon, 17 July 2026"

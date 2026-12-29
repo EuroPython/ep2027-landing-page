@@ -1,0 +1,26 @@
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+  <section class="section" id="testimonials" aria-labelledby="quotes-h">
+    <div class="container">
+      <div class="section-head">
+        <p class="label"><a class="label-link" href="#testimonials"># EuroPython 2026</a></p>
+        <h2 id="quotes-h">What participants said</h2>
+        <p>Twelve people who were at EuroPython 2026 in Kraków, or followed it remotely, in their own words. Each quote links to its source.</p>
+      </div>
+      <ul class="quotes plain" id="quote-list">
+{% for t in testimonials %}
+        <li>
+          <figure class="quote">
+            <blockquote><p>{{ t.quote }}</p></blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true">{{ t.initials }}</span>
+              <span><b>{{ t.name }}</b><small>{{ t.role }}</small><a href="{{ t.url }}">{{ t.source }}<span class="visually-hidden">: read {{ t.name }}'s full post</span></a></span>
+            </figcaption>
+          </figure>
+        </li>
+{% endfor %}
+      </ul>
+      <button class="btn btn--gold quotes-more" type="button" aria-expanded="false" aria-controls="quote-list" hidden>Show 6 more quotes</button>
+    </div>
+  </section>

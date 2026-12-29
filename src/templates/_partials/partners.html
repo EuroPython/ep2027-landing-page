@@ -1,0 +1,17 @@
+<!-- ============================================================
+     PARTNERS
+     ============================================================ -->
+  <section class="section section--light" id="partners" aria-labelledby="partners-h">
+    <div class="container">
+      <div class="section-head">
+        <p class="label"><a class="label-link" href="#partners"># Community</a></p>
+        <h2 id="partners-h">Community partners</h2>
+        <p>The Python communities that partnered with EuroPython 2026.</p>
+      </div>
+      <ul class="logos plain">
+{% for p in partners %}
+        <li><a href="{{ p.url }}"><img src="img/partners/{{ p.logo }}" alt="{{ p.name }}" loading="lazy"></a></li>
+{% endfor %}
+      </ul>
+    </div>
+  </section>
