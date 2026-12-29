@@ -7,6 +7,7 @@ import pytest
 
 from build import CONTENT, ROOT, build_all, render
 from config import load_config
+from reels import load_reels
 
 # Expected page order. hero and footer carry #top and #footer-title instead of a section id.
 _SECTION_IDS = [
@@ -72,6 +73,8 @@ def test_build_all_image_refs_all_exist(build_dir, html):
 
 def test_build_all_public_images_all_referenced(html):
     refs = set(_IMG_REF.findall(html))
+    # The footer photo reels are hidden for now; their photos still count as used.
+    refs |= {p.src for reel in load_reels(CONTENT / "reels.toml").values() for p in reel}
     public = ROOT / "public"
     files = {str(p.relative_to(public)) for p in (public / "img").rglob("*") if p.is_file()}
 

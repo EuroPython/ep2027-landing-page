@@ -14,7 +14,7 @@ lint: lint-size
 
 # Fail if any file is over 1 MB.
 lint-size:
-	@! find . -path ./.venv -prune -o -path ./.mypy_cache -prune -o -path ./build -prune -o -type f -size +1M -print | grep .
+	@! find . -path ./.git -prune -o -path ./.venv -prune -o -path ./.mypy_cache -prune -o -path ./build -prune -o -type f -size +1M -print | grep .
 
 format:
 	uv run ruff format src/ tests/

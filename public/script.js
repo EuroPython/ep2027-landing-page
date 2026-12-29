@@ -37,7 +37,9 @@
 // Footer reels: pause button
 // ==========================
 (() => {
-  const footer = document.querySelector('.footer'), btn = footer.querySelector('.ft-pause'), label = btn.querySelector('.ft-pause-label');
+  const footer = document.querySelector('.footer'), btn = footer.querySelector('.ft-pause');
+  if (!btn) return;
+  const label = btn.querySelector('.ft-pause-label');
   btn.addEventListener('click', () => {
     const paused = footer.classList.toggle('is-paused');
     label.textContent = paused ? 'Play the photos' : 'Pause the photos';
