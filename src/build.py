@@ -6,6 +6,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
+from config import load_config
 from partners import load_partners
 from reels import load_reels
 from testimonials import load_testimonials
@@ -33,6 +34,7 @@ def render(template: str) -> str:
     )
     reels = load_reels(CONTENT / "reels.toml")
     return env.get_template(template).render(
+        config=load_config(CONTENT / "config.toml"),
         testimonials=load_testimonials(CONTENT / "testimonials.toml"),
         partners=load_partners(CONTENT / "partners.toml"),
         day_reel=reels["day"],

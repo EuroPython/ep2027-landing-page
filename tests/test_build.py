@@ -5,7 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from build import ROOT, build_all, render
+from build import CONTENT, ROOT, build_all, render
+from config import load_config
 
 # Expected page order. hero and footer carry #top and #footer-title instead of a section id.
 _SECTION_IDS = [
@@ -77,6 +78,12 @@ def test_build_all_public_images_all_referenced(html):
     unused = sorted(files - refs)
 
     assert unused == []
+
+
+def test_build_all_trailer_link_uses_configured_id(html):
+    video_id = load_config(CONTENT / "config.toml").trailer_youtube_id
+
+    assert f'href="https://www.youtube.com/watch?v={video_id}"' in html
 
 
 @pytest.mark.parametrize("name", _PARTIALS)

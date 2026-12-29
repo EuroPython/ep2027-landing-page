@@ -19,6 +19,7 @@ FORCE_DEPLOY=true make deploy   # publish to production (ep2027)
 - `src/templates/base.html`: head, nav, hero and footer.
 - `src/templates/pages/index.html`: one `{% include %}` per section, in page order.
 - `src/templates/_partials/<name>.html`: one page part each; each renders standalone.
+- `src/content/config.toml`: site settings, such as the trailer's YouTube ID; loaded by `src/config.py`.
 - `src/content/*.toml`: data for `partners`, `reels` and `testimonials`, loaded and validated with pydantic by `src/partners.py`, `src/reels.py` and `src/testimonials.py`.
 - `public/`: `style.css`, `script.js` and `img/`, copied as-is.
 
@@ -32,6 +33,8 @@ name = "PyCon Example"
 url = "https://example.org/"
 logo = "pycon-example.svg"
 ```
+
+To change the trailer, set `trailer_youtube_id` in `config.toml`.
 
 In `reels.toml`, omit `width` when it is 799 and `position` when it is empty; those are the defaults.
 

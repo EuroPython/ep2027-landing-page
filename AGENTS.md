@@ -28,6 +28,7 @@ No advanced logic in jinja, just calling functions, simple if statements and bas
 * Avoid deep nesting.
 * Raise specific exceptions, never bare except.
 * Use descriptive names, but don't make them too long.
+* Naming:
 
 ### Tools
 * Use ruff for linitng and formatting
