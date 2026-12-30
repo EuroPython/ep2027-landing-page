@@ -18,10 +18,11 @@ CONTENT = ROOT / "src" / "content"
 
 
 def build_all(out: Path = ROOT / "build") -> None:
-    """Copy public/ into out/ and render pages/index.html to out/index.html."""
+    """Copy public/ into out/ and render the home and 404 pages into out/."""
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(ROOT / "public", out)
     (out / "index.html").write_text(render("pages/index.html"))
+    (out / "404.html").write_text(render("pages/404.html"))
     print(f"built {out}")
 
 

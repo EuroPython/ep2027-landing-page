@@ -28,7 +28,7 @@
   <div class="container ft-body">
     <div class="ft-credits">
       <a class="ft-eps" href="https://www.europython-society.org/">
-        <img src="img/eps-logo.svg" alt="" width="272" height="272">
+        <img src="{{ root }}img/eps-logo.svg" alt="" width="272" height="272">
         <span class="visually-hidden">EuroPython Society website</span>
       </a>
       <div class="ft-head">
@@ -86,4 +86,4 @@
   </div>
   <p class="container ft-version">version: {{ git_version }} @ {{ build_timestamp }}</p>
 </footer>
-<script src="script.js" defer></script>
+<script src="{{ root }}script.js" defer></script>

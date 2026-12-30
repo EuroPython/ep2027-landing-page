@@ -1,8 +1,22 @@
+// Nav: phone menu
+// ===============
+// Phones only (see CSS): the section links hide behind a "Menu" button.
+(() => {
+  const nav = document.querySelector('.nav'), btn = nav.querySelector('.nav-toggle');
+  const setOpen = (open) => { nav.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); };
+  btn.hidden = false;
+  btn.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+  nav.querySelector('ul').addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+  nav.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); btn.focus(); } });
+})();
+
 // Trailer: click-to-load
 // ======================
 // The video ID comes from the link; the YouTube embed loads only when play is pressed.
 (() => {
-  const box = document.getElementById('trailer-video'), link = box.querySelector('a'), btn = box.querySelector('button');
+  const box = document.getElementById('trailer-video');
+  if (!box) return;
+  const link = box.querySelector('a'), btn = box.querySelector('button');
   const img = box.querySelector('img'), poster = img.src, id = new URL(link.href).searchParams.get('v');
   link.hidden = true; btn.hidden = false;
   // YouTube's own poster when it exists; its 120px "missing" image or an error falls back to the local photo
@@ -24,7 +38,9 @@
 // =========================
 // Phones only (see CSS): collapse the quotes to six; without JS all twelve stay visible.
 (() => {
-  const list = document.getElementById('quote-list'), btn = list.nextElementSibling;
+  const list = document.getElementById('quote-list');
+  if (!list) return;
+  const btn = list.nextElementSibling;
   list.classList.add('is-collapsed'); btn.hidden = false;
   btn.addEventListener('click', () => {
     const open = !list.classList.toggle('is-collapsed');
