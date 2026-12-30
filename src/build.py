@@ -3,6 +3,8 @@
 
 import os
 import shutil
+import subprocess
+from datetime import UTC, datetime
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
@@ -44,7 +46,24 @@ def render(template: str) -> str:
         partners=load_partners(CONTENT / "partners.toml"),
         day_reel=reels["day"],
         night_reel=reels["night"],
+        git_version=_git_version(),
+        build_timestamp=_build_timestamp(),
     )
+
+
+def _git_version() -> str:
+    """Return the short hash of HEAD, or "unknown" outside a git checkout."""
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def _build_timestamp() -> str:
+    """Return the current UTC time in ISO 8601, to the second."""
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 if __name__ == "__main__":

@@ -1,12 +1,13 @@
 """Tests for build module."""
 
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
 from PIL import Image
 
-from build import CONTENT, ROOT, build_all, render
+from build import CONTENT, ROOT, _git_version, build_all, render
 from config import load_config
 from reels import load_reels
 
@@ -26,6 +27,7 @@ _SECTION_IDS = [
     "partners",
     "sponsors",
     "faq",
+    "newsletter",
     "footer-title",
 ]
 _PARTIALS = sorted(p.name for p in (ROOT / "src" / "templates" / "_partials").glob("*.html"))
@@ -57,11 +59,11 @@ def test_build_all_default_writes_page_css_and_js(build_dir):
     assert js.strip()
 
 
-
 def test_build_all_ics_has_conference_start(build_dir):
     ics = (build_dir / "europython-2027.ics").read_text()
 
     assert "DTSTART;VALUE=DATE:20270719" in ics
+
 
 def test_build_all_sections_in_expected_order(html):
     positions = [html.index(f'id="{section_id}"') for section_id in _SECTION_IDS]
@@ -130,3 +132,24 @@ def test_render_partial_alone_renders_html(name):
     html = render(f"_partials/{name}")
 
     assert html.lstrip().startswith("<")
+
+
+def test_build_all_footer_has_version_and_utc_timestamp(html):
+    version_line = r'version: [0-9a-f]{7,} @ <time datetime="(\S+)">\1</time>'
+
+    match = re.search(version_line, html)
+
+    assert match
+    assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", match[1])
+
+
+@pytest.mark.parametrize("error", [FileNotFoundError("git"), subprocess.CalledProcessError(128, "git")])
+def test_git_version_git_fails_returns_unknown(monkeypatch, error):
+    def fail(*args, **kwargs):
+        raise error
+
+    monkeypatch.setattr(subprocess, "check_output", fail)
+
+    version = _git_version()
+
+    assert version == "unknown"
