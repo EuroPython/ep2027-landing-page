@@ -1,13 +1,12 @@
 """Tests for build module."""
 
 import re
-import subprocess
 from pathlib import Path
 
 import pytest
 from PIL import Image
 
-from build import CONTENT, ROOT, _git_version, build_all, render
+from build import CONTENT, ROOT, build_all, render
 from config import load_config
 from reels import load_reels
 
@@ -134,22 +133,10 @@ def test_render_partial_alone_renders_html(name):
     assert html.lstrip().startswith("<")
 
 
-def test_build_all_footer_has_version_and_utc_timestamp(html):
-    version_line = r'version: [0-9a-f]{7,} @ <time datetime="(\S+)">\1</time>'
+def test_render_footer_shows_version_from_env(monkeypatch):
+    monkeypatch.setenv("GIT_VERSION", "abc1234")
+    monkeypatch.setenv("TIMESTAMP", "20261230135829")
 
-    match = re.search(version_line, html)
+    html = render("_partials/footer.html")
 
-    assert match
-    assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", match[1])
-
-
-@pytest.mark.parametrize("error", [FileNotFoundError("git"), subprocess.CalledProcessError(128, "git")])
-def test_git_version_git_fails_returns_unknown(monkeypatch, error):
-    def fail(*args, **kwargs):
-        raise error
-
-    monkeypatch.setattr(subprocess, "check_output", fail)
-
-    version = _git_version()
-
-    assert version == "unknown"
+    assert "version: abc1234 @ 20261230135829" in html

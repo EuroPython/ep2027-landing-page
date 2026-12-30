@@ -21,6 +21,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # Freeze GIT_VERSION and TIMESTAMP so later make calls and the comment agree.
+      - name: Set build version
+        run: make -s version >> "$GITHUB_ENV"
+
       - name: Set up uv
         uses: astral-sh/setup-uv@v6
 
@@ -99,6 +103,7 @@ jobs:
           Install     ${INSTALL:--} s
           Build       ${BUILD:--} s
           Deploy      ${DEPLOY:--} s
+          Version     $GIT_VERSION @ $TIMESTAMP
           ~~~
 
           [Run logs]($RUN_URL)

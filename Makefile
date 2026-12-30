@@ -1,7 +1,17 @@
-.PHONY: build clean server lint lint-size format type-check test watch dev preview preview-url
+.PHONY: build clean server lint lint-size format type-check test watch dev preview preview-url version
+
+# Build version for the footer and the PR comment. := evaluates once per make run; env overrides win.
+GIT_VERSION := $(or $(GIT_VERSION),$(shell git rev-parse --short HEAD))
+TIMESTAMP := $(or $(TIMESTAMP),$(shell date +%Y%m%d%H%M%S))
+export GIT_VERSION TIMESTAMP
 
 build:
 	uv run src/build.py
+
+# Print KEY=value lines for $GITHUB_ENV.
+version:
+	@echo GIT_VERSION=$(GIT_VERSION)
+	@echo TIMESTAMP=$(TIMESTAMP)
 
 clean:
 	rm -rf build
@@ -40,7 +50,6 @@ VPS_HOST ?= static.europython.eu
 VPS_PROD_PATH ?= /home/static_content_user/content/europython_websites/ep2027
 VPS_PREVIEW_PATH ?= /home/static_content_user/content/previews
 REMOTE_CMD = ssh $(VPS_USER)@$(VPS_HOST)
-TIMESTAMP ?= $(shell date +%Y%m%d%H%M%S)
 BRANCH ?= $(shell git rev-parse --abbrev-ref HEAD)
 SAFE_BRANCH := $(shell echo "$(BRANCH)" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g')
 FORCE_DEPLOY ?= false

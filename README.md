@@ -10,6 +10,7 @@ make test         # pytest
 make lint         # ruff, plus lint-size: fails on any file over 1 MB
 make type-check   # mypy
 make preview      # publish to https://ep27-landing-<branch>.ep-preview.click
+make version      # print GIT_VERSION and TIMESTAMP (footer, preview dir, PR comment)
 FORCE_DEPLOY=true make deploy   # publish to production (ep2027)
 ```
 
