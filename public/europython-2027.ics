@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EuroPython Society//EuroPython 2027//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:europython-2027@ep2027.europython.eu
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270726
+SUMMARY:EuroPython 2027
+LOCATION:ICE Kraków Congress Centre\, ul. Marii Konopnickiej 17\, 30-302 K
+ raków\, Poland
+URL:https://ep2027.europython.eu/
+DESCRIPTION:Tutorials Mon–Tue (19–20 July)\, talks Wed–Fri (21–23 J
+ uly)\, sprints Sat–Sun (24–25 July).
+END:VEVENT
+END:VCALENDAR

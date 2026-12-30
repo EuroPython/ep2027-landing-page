@@ -57,6 +57,12 @@ def test_build_all_default_writes_page_css_and_js(build_dir):
     assert js.strip()
 
 
+
+def test_build_all_ics_has_conference_start(build_dir):
+    ics = (build_dir / "europython-2027.ics").read_text()
+
+    assert "DTSTART;VALUE=DATE:20270719" in ics
+
 def test_build_all_sections_in_expected_order(html):
     positions = [html.index(f'id="{section_id}"') for section_id in _SECTION_IDS]
 

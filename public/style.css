@@ -198,6 +198,7 @@ strong{color:#fff}
 .schedule{font-weight:500;color:#fff}
 .schedule b{color:var(--gold)}
 .schedule i{margin-inline:var(--s1);font-style:normal;opacity:.7}
+.ical a{display:inline-block;padding-block:.65rem;font-weight:700;text-decoration-color:rgba(var(--gold-rgb),.6);text-underline-offset:.25em}
 .actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
 .hero .bg{filter:brightness(.9) saturate(1.1)}
 
