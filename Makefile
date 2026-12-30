@@ -20,7 +20,7 @@ server: build
 	uv run python -m http.server 2027 -d build
 
 lint: lint-size
-	uv run ruff check src/ tests/
+	uvx prek run --all-files
 
 # Fail if any file is over 1 MB.
 lint-size:

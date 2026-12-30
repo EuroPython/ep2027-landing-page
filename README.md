@@ -7,7 +7,7 @@ make build        # render build/
 make dev          # serve on :2027, rebuild on change (reload the browser yourself)
 make server       # build once and serve on :2027
 make test         # pytest
-make lint         # ruff, plus lint-size: fails on any file over 1 MB
+make lint         # prek, plus lint-size: fails on any file over 1 MB
 make type-check   # mypy
 make preview      # publish to https://ep27-landing-<branch>.ep-preview.click
 make version      # print GIT_VERSION and TIMESTAMP (footer, preview dir, PR comment)
