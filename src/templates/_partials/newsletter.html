@@ -1,0 +1,18 @@
+<!-- ============================================================
+     NEWSLETTER
+     ============================================================ -->
+  <section class="section section--alt" id="newsletter" aria-labelledby="news-h">
+    <div class="container">
+      <div class="section-head">
+        <p class="label"><a class="label-link" href="#newsletter"># Newsletter</a></p>
+        <h2 id="news-h">Follow us for updates</h2>
+        <p>Hear first when tickets, the call for proposals and financial aid open. Sent from the <a class="gold" href="{{ config.blog_url }}/">EuroPython blog</a>.</p>
+      </div>
+      <form class="news-form" id="news-form" action="{{ config.blog_url }}/#/portal/signup">
+        <label class="visually-hidden" for="news-email">Email address</label>
+        <input id="news-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn btn--gold" type="submit">Subscribe</button>
+        <p class="news-msg" role="status"></p>
+      </form>
+    </div>
+  </section>

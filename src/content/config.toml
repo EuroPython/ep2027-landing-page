@@ -1,2 +1,21 @@
 # YouTube video ID of the trailer: the part after "watch?v=".
 trailer_youtube_id = "aa4BDww-b1Y"
+
+# Plausible analytics domain. Set to "" to turn analytics off.
+plausible_domain = "ep2027.europython.eu"
+
+# Public address of the live site, without a trailing slash.
+# Used for the canonical link, social cards and structured data.
+site_url = "https://ep2027.europython.eu"
+
+# EuroPython blog (Ghost), without a trailing slash.
+# The newsletter form subscribes through its members API.
+blog_url = "https://blog.europython.eu"
+
+# Search result and social card text.
+title = "EuroPython 2027: Python conference in Kraków, 19–25 July"
+description = "EuroPython 2027, the Python conference for Europe, comes to ICE Kraków, Poland, 19–25 July: two days of tutorials, three days of talks, two days of sprints."
+
+# Social share image (1200×630), relative to public/.
+og_image = "img/og-image.jpg"
+og_image_alt = "The main hall at ICE Kraków during EuroPython: a lit stage, a giant screen and a full audience."

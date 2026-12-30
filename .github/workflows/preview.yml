@@ -1,0 +1,110 @@
+name: Preview
+
+on:
+  pull_request:
+    paths-ignore: # skip building preview if changes are limited to following paths
+      - "README.md"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.fork == false
+    name: Run preview
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Freeze GIT_VERSION and TIMESTAMP so later make calls and the comment agree.
+      - name: Set build version
+        run: make -s version >> "$GITHUB_ENV"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install dependencies
+        id: install
+        run: |
+          uv sync
+          echo "seconds=$SECONDS" >> "$GITHUB_OUTPUT"
+
+      - name: Lint
+        id: lint
+        continue-on-error: true
+        run: make lint
+
+      - name: Type-check
+        id: types
+        continue-on-error: true
+        run: make type-check
+
+      - name: Test
+        id: tests
+        continue-on-error: true
+        run: make test
+
+      - name: Require all checks to pass
+        if: steps.lint.outcome != 'success' || steps.types.outcome != 'success' || steps.tests.outcome != 'success'
+        run: exit 1
+
+      - name: Set up SSH key
+        uses: webfactory/ssh-agent@v0.9.1
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_SSH_KEY }}
+
+      - name: ssh keyscan
+        run: ssh-keyscan "static.europython.eu" > ~/.ssh/known_hosts
+
+      # Build and publish as separate steps so the PR comment can show both timings.
+      - name: Build
+        id: build
+        run: |
+          EP_PREVIEW=1 make build
+          echo "seconds=$SECONDS" >> "$GITHUB_OUTPUT"
+
+      - name: Publish preview
+        id: deploy
+        run: |
+          make -o build preview  # -o build: reuse the build above, don't rebuild
+          echo "seconds=$SECONDS" >> "$GITHUB_OUTPUT"
+
+      - name: Get preview URL and export to env
+        run: echo "PREVIEW_URL=$(make -s preview-url)" >> $GITHUB_ENV
+
+      - name: Comment on PR
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          LINT: ${{ steps.lint.outcome }}
+          TYPES: ${{ steps.types.outcome }}
+          TESTS: ${{ steps.tests.outcome }}
+          INSTALL: ${{ steps.install.outputs.seconds }}
+          BUILD: ${{ steps.build.outputs.seconds }}
+          DEPLOY: ${{ steps.deploy.outputs.seconds }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh pr comment "$PR" --edit-last --create-if-none --body-file - <<EOF
+          # Preview
+
+          ${PREVIEW_URL:-No preview}
+
+          ~~~text
+          Lint        $LINT
+          Type-check  $TYPES
+          Tests       $TESTS
+          Install     ${INSTALL:--} s
+          Build       ${BUILD:--} s
+          Deploy      ${DEPLOY:--} s
+          Version     $GIT_VERSION @ $TIMESTAMP
+          ~~~
+
+          [Run logs]($RUN_URL)
+          EOF

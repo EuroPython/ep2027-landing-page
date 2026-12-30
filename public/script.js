@@ -37,9 +37,37 @@
 // Footer reels: pause button
 // ==========================
 (() => {
-  const footer = document.querySelector('.footer'), btn = footer.querySelector('.ft-pause'), label = btn.querySelector('.ft-pause-label');
+  const footer = document.querySelector('.footer'), btn = footer.querySelector('.ft-pause');
+  if (!btn) return;
+  const label = btn.querySelector('.ft-pause-label');
   btn.addEventListener('click', () => {
     const paused = footer.classList.toggle('is-paused');
     label.textContent = paused ? 'Play the photos' : 'Pause the photos';
+  });
+})();
+
+// Newsletter: subscribe through the blog's Ghost members API
+// ==========================================================
+// Ghost wants a fresh integrity token per signup. Without JS the form opens the blog's signup page.
+(() => {
+  const form = document.getElementById('news-form');
+  if (!form) return;
+  const api = new URL('/members/api/', form.action), msg = form.querySelector('.news-msg');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.textContent = 'Sending…';
+    try {
+      const integrityToken = await (await fetch(new URL('integrity-token/', api))).text();
+      const res = await fetch(new URL('send-magic-link/', api), {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: form.elements.email.value, emailType: 'subscribe', integrityToken}),
+      });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      msg.textContent = 'Check your inbox to confirm your subscription.';
+    } catch {
+      msg.textContent = 'That did not work. Try again, or subscribe on the blog.';
+    }
   });
 })();

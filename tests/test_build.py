@@ -4,9 +4,11 @@ import re
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 from build import CONTENT, ROOT, build_all, render
 from config import load_config
+from reels import load_reels
 
 # Expected page order. hero and footer carry #top and #footer-title instead of a section id.
 _SECTION_IDS = [
@@ -24,6 +26,7 @@ _SECTION_IDS = [
     "partners",
     "sponsors",
     "faq",
+    "newsletter",
     "footer-title",
 ]
 _PARTIALS = sorted(p.name for p in (ROOT / "src" / "templates" / "_partials").glob("*.html"))
@@ -55,6 +58,12 @@ def test_build_all_default_writes_page_css_and_js(build_dir):
     assert js.strip()
 
 
+def test_build_all_ics_has_conference_start(build_dir):
+    ics = (build_dir / "europython-2027.ics").read_text()
+
+    assert "DTSTART;VALUE=DATE:20270719" in ics
+
+
 def test_build_all_sections_in_expected_order(html):
     positions = [html.index(f'id="{section_id}"') for section_id in _SECTION_IDS]
 
@@ -72,6 +81,10 @@ def test_build_all_image_refs_all_exist(build_dir, html):
 
 def test_build_all_public_images_all_referenced(html):
     refs = set(_IMG_REF.findall(html))
+    # The footer photo reels are hidden for now; their photos still count as used.
+    refs |= {p.src for reel in load_reels(CONTENT / "reels.toml").values() for p in reel}
+    # The share image is linked by absolute URL, which _IMG_REF does not match.
+    refs.add(load_config(CONTENT / "config.toml").og_image)
     public = ROOT / "public"
     files = {str(p.relative_to(public)) for p in (public / "img").rglob("*") if p.is_file()}
 
@@ -86,8 +99,44 @@ def test_build_all_trailer_link_uses_configured_id(html):
     assert f'href="https://www.youtube.com/watch?v={video_id}"' in html
 
 
+def test_build_all_plausible_script_uses_configured_domain(html):
+    domain = load_config(CONTENT / "config.toml").plausible_domain
+    src = "https://plausible.io/js/script.outbound-links.js"
+
+    assert f'<script defer data-domain="{domain}" src="{src}"></script>' in html
+
+
+@pytest.mark.parametrize(
+    "tag",
+    [
+        '<link rel="canonical" href="https://ep2027.europython.eu/">',
+        '<meta property="og:image" content="https://ep2027.europython.eu/img/og-image.jpg">',
+    ],
+)
+def test_build_all_head_has_absolute_url(html, tag):
+    assert tag in html
+
+
+def test_build_all_og_image_is_1200x630(build_dir):
+    og_image = load_config(CONTENT / "config.toml").og_image
+
+    with Image.open(build_dir / og_image) as image:
+        size = image.size
+
+    assert size == (1200, 630)
+
+
 @pytest.mark.parametrize("name", _PARTIALS)
 def test_render_partial_alone_renders_html(name):
     html = render(f"_partials/{name}")
 
     assert html.lstrip().startswith("<")
+
+
+def test_render_footer_shows_version_from_env(monkeypatch):
+    monkeypatch.setenv("GIT_VERSION", "abc1234")
+    monkeypatch.setenv("TIMESTAMP", "20261230135829")
+
+    html = render("_partials/footer.html")
+
+    assert "version: abc1234 @ 20261230135829" in html

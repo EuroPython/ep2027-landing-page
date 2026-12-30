@@ -173,7 +173,6 @@ strong{color:#fff}
 .evenings h3{margin-bottom:var(--s1)}
 .evenings .label{margin:0 0 var(--s1)}
 .evenings .label--red{color:var(--red-on-dark)}
-.evenings .small{margin-top:var(--s1)}
 .ov-left{--overlay:linear-gradient(90deg,rgba(4,10,10,.92),rgba(4,10,10,.75) 38%,rgba(4,10,10,.3) 70%,rgba(4,10,10,.15)),linear-gradient(180deg,transparent 70%,var(--bg))}
 
 /* ================= page parts ================= */
@@ -199,6 +198,7 @@ strong{color:#fff}
 .schedule{font-weight:500;color:#fff}
 .schedule b{color:var(--gold)}
 .schedule i{margin-inline:var(--s1);font-style:normal;opacity:.7}
+.ical a{display:inline-block;padding-block:.65rem;font-weight:700;text-decoration-color:rgba(var(--gold-rgb),.6);text-underline-offset:.25em}
 .actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
 .hero .bg{filter:brightness(.9) saturate(1.1)}
 
@@ -269,6 +269,13 @@ strong{color:#fff}
 .faq details[open] > summary::after{content:"\2212" / ""}
 .faq summary:hover{color:#fff}
 .faq summary:focus-visible{outline-offset:2px}
+
+/* ================= newsletter ================= */
+.news-form{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2);max-width:var(--measure);margin-inline:auto}
+.news-form input{flex:1 1 16rem;min-height:44px;padding:var(--s1) var(--s2);border:1px solid var(--muted);border-radius:var(--radius);background:var(--surface);color:var(--text);font:inherit}
+.news-form input::placeholder{color:var(--muted)}
+.news-msg{flex-basis:100%;margin:0;text-align:center;color:var(--gold);font-weight:700}
+.news-msg:empty{display:none}
 .faq-a{padding-bottom:var(--s3);color:var(--muted)}
 
 /* Footer: day and night photo reels drift past while the credits roll; pausable, still under reduced motion. */
@@ -328,6 +335,7 @@ strong{color:#fff}
 .ft-legal ul{display:flex;gap:var(--s3)}
 .ft-legal a{display:inline-block;padding-block:.75rem;color:var(--text)}
 .ft-legal p:last-child{margin-left:auto}
+.ft-version{max-width:none;margin-block:0;padding-bottom:var(--s2);font-size:.75rem;color:var(--muted)}
 
 /* tablet: lockup on top, roll below at full width */
 @media (max-width:1100px){
@@ -389,6 +397,7 @@ strong{color:#fff}
   .quote{padding:var(--s3)}
   .quotes.is-collapsed li:nth-child(n+7){display:none}
   .quotes-more:not([hidden]){display:block;width:100%}
+  .news-form .btn{flex-grow:1}
   .actions .btn,.gallery-foot .btn,.quotes-more{display:block;text-align:center;padding-inline:var(--s2);letter-spacing:.05em}
   .card{padding:var(--s4) var(--s3)}
   .part{grid-template:none/1fr}
