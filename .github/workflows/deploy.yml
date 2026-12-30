@@ -1,10 +1,14 @@
 name: Deploy to Server
 
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 jobs:
   deploy:
+    if: github.repository_owner == 'EuroPython'
     runs-on: ubuntu-latest
 
     steps:
@@ -17,13 +21,19 @@ jobs:
       - name: Install dependencies
         run: uv sync
 
+      - name: Build
+        run: make build
+
       - name: Set up SSH key
+        if: github.event_name != 'pull_request'
         uses: webfactory/ssh-agent@v0.9.1
         with:
           ssh-private-key: ${{ secrets.DEPLOY_SSH_KEY }}
 
       - name: ssh keyscan
+        if: github.event_name != 'pull_request'
         run: ssh-keyscan "static.europython.eu" > ~/.ssh/known_hosts
 
-      - name: Build and Deploy to server
-        run: make deploy FORCE_DEPLOY=true
+      - name: Deploy to server
+        if: github.event_name != 'pull_request'
+        run: make -o build deploy FORCE_DEPLOY=true  # -o build: reuse the build above
