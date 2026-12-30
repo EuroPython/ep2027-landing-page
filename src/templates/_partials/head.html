@@ -6,17 +6,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ config.title }}</title>
+<title>{% if is_404 %}Page not found – {% endif %}{{ config.title }}</title>
 <meta name="description" content="{{ config.description }}">
-{% if is_preview %}
+{% if is_preview or is_404 %}
 <meta name="robots" content="noindex">
 {% endif %}
 <link rel="canonical" href="{{ config.site_url }}/">
 <meta name="theme-color" content="#080F1A">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" href="img/eps-logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="{{ root }}favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{{ root }}img/eps-logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EuroPython 2027">
 <meta property="og:locale" content="en_GB">
@@ -39,7 +39,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{{ root }}style.css">
+{% if is_404 %}
+{# The 404 dragon is a MicroPython program (_partials/dragon_mpy.html); it draws in 700 Azeret Mono. #}
+<link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
+<script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;700&display=swap" rel="stylesheet">
+{% endif %}
 {% if config.plausible_domain %}
 <script defer data-domain="{{ config.plausible_domain }}" src="https://plausible.io/js/script.outbound-links.js"></script>
 {% endif %}

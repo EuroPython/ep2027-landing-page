@@ -1,0 +1,83 @@
+<script type="mpy">
+                                     [s:="""[
+                                   _:       =la
+                                  m
+                      bda*           a:a            [0]
+                  .   repl  ac      e(              '_'
+                 ,chr  (3 2)),J       :      =__
+                  import__,(pr       int(_(chr(10
+                   ).join(['         EuroPython_2        0   27'    ,
+                 'Krak ów,_Pola      nd','19–25_Ju     ly_2 027','%d_da ys_
+                 to_g o.'  %max     (0,((d:=    J('da  teti  me').date)(2027, 7
+                      ,19)         -d.today  ())   .d             ays),'https://eu
+                      rop         ython.eu'       ]))                  ))if(J('sys').
+          plat                 form!='webassembly')el             s      e [D:=J('pyscr
+           ip                 t').document,W:=D.defa        ult  Vie        w,E:=D.getE
+                   lemen     tById,m:=J('math'),X:=J         ('random').      random,S:
+                 =setattr   ,Q:=D.querySelector('sc      ript[type=mpy]        ').text
+                Content.       split(chr(10))[1:-1        ],R:=len(Q),            C
+                  := 9     3   ,G:=E('art'),               g:=G.getConte
+     x   t(            '  2    d'),H:=E('f                ire'),f:=H.g
+     et Con               t     ext('2d'),                    I:= W.I m           ag
+ e.new(),V :={'          K       ':[],'a':0       },          U:   =[  ] ,F      :=l
+   ambda*z:_(            '       700_%.1fpx_       Aze                ret_
+   Mono'%z[0          ]           ),S(I,'src'       ,'d   a              t
+ a:i mage/ svg      +xml,'+        W.encodeUR        ICo   m             p
+    one nt                 (        E('dragon-             s            vg')
+    .    te      xtCo               ntent)),l:=           la             m
+                 bda*a        :      (w:=G.clien           t          Wi d
+                 th,h:=      G.c     lientHeight,     r:=              W.dev
+                  iceP      ixe      lRatio,n:=w<901,c:=m              i
+                  n(h            *   0.84,w*(0.46+0.42*n     )*439
+                            /  284)/R,x:=w*(0.33+0.17*n)-c*R*142/439
+            ,y            :=(76)if(n)else((h-c*R)/2+8),[(S(z,'width',w
+            *r        ),S(z,'height',h*r),S(q,'textAlign','center'),q.se
+                        tTransform(r,0,0,r,0,0))for(z,q)in((      G,g),(H,f
+                           ))],V.update(w=w,h=h,c=c,f=0,z           =0,m=(x+
+              c*R*1        42/439,y+c*R*0.15),B=[(x+(k[1]+            0.5)*c*28
+             4/439       *R/C,y+(k[0]+0.85)*c)+k[2:]for(k)in(U)],      L=[F(c*(3+
+            L)/3.        3)for(L)in(range(4))]),V.update(P=[(k)fo       r(k)in(V['
+           B']            )if(k[4])]),S(g,'font',F(c/1.1)),[(S(g,         'fillS
+          tyl   e'     ,k[2]),g.fillText(k[3],k[0],k[1]))for(k)in
+          (V   ['B     '])]),Fr:=lambda*a:(e:=(a[0]-V['s'])/2500,       c
+          :   =V['      c'],f.clearRect(0,0,V['w'],V['h']),V.upda        te
+              (K=       [(k[0]+k[2],k[1]+k[3],k[2],k[3]-c/200,k[4]       +1,     k[5
+              ],          k[6])for(k)in(V['K'])if(k[4]+1<k[5])]+[V[       'm     ']+
+              (m                .cos(t)*v,m.sin(t)*v,0,20+X()*20,U[i
+               n                 t(X()*len(U))][3])for(i)in(range(4*    (e
+                   <1           )))for(t)in([X()*0.6-0.4])for(v)in([c     *(0.
+                 4+X()/2     )])]),[((V.update(f=t[0]),S(f,'font',t[0      ]))if(t
+               [0]!=V['f     '])else(0),(V.update(z=t[1]),S(     f,'fil       lSt
+              yle',t[1]))i      f(t[1]!=V['z'])else(0),f.fil     lText(
+              *t[2:]))for(       t)in(sorted([(V['L'][L],k[2      ],k[3            ],   k
+              [0],k[1])f         or(k)in(V['P'])for(p)in([e*      5-k[4] *          4] )i
+               f(0<p<1)         for(L)in([round(3*m.sin(m.pi*    p))])if(L)]    +[(V['L'][3]
+        ,('                  #fff6b0','#fce500','#ff8a1f','#f0     3d29')[int     (k[4]*4/
+         k[5 ]              )],k[6],k[0],k[1])for(k)in(V['K'])       ]))],V.    update(a=(W
+            .               requestAnimationFrame(Fr))if((e<1)or(V                 ['K']   )
+            )              else(0))),br:=lambda*a:(0)if((V['a'])or(                W.  ma
+      tc    h Med         ia('(prefers-reduced-motion)').matches))e      ls
+       e(V. upda         te(s=W.performance.now(   ),a=W.requestAni         m
+            a           tionFrame(Fr))),go:=la         mbda*a:(c:=D      .c   r
+            e          ateElement('canvas               '),S(c,'widt    h',    C
+          )  ,         S(c,'height',R),q                  :=c.getCont       ext (
+         '2d'),        q.drawImage(I,0                    ,0,C,R),d:=by    tes(  q
+               .g     etImageData(0,                       0,C,R).data)    ,U.e
+                     xtend([(y,x,('r                        gb(%d,%d,%d   )'%    tu
+                     ple((round(v/51                        )*51)for(v)        in(p)))
+                     if(b)else('#d0                         d5e2')if(su      m(p)>384)e
+                     lse('#fff'),Q                          [y][x],(y/       R+0.01)*b)f
+          or(y      )in(range(R))                            for(x)in(r     ange(len(Q[y]
+           ))       )if(Q[y][x]>                              chr(32))f     or(p)in([d[(y
+                    *C+x)*4:(y*C                              +x)*4+3]])     f   or(
+                    b)in([int(max                              (p)-min(p)
+                    >60)])]),l(),                              S(E('py-st
+                    atus'),'textC                              ontent',_('MicroP
+                     ython_drew_                              its_own_%d-characte
+                     r_source_as_thi                       s_dragon.')%len(U)),[z.
+                    addEventListener('    cl              ick',br)for(z)in(E('breat
+                   he'),H)],W.addEventListener(           'resize',l),W.setTimeout(b
+                  r,700)),I.decode().then(lambda*         a:D.fonts.load(F(1 2))).th
+                 en(go),'Wawel-Dragon-EuroPy']]"""          ,exec(str()       .join(
+                    s.split()                                                    ))]
+</script>

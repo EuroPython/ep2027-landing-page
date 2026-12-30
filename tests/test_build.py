@@ -1,6 +1,9 @@
 """Tests for build module."""
 
+import hashlib
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -56,6 +59,39 @@ def test_build_all_default_writes_page_css_and_js(build_dir):
     assert "<script>" not in page
     assert css.strip()
     assert js.strip()
+
+
+def test_build_all_404_links_home_from_site_root(build_dir):
+    page = (build_dir / "404.html").read_text()
+
+    assert '<a class="btn btn--red" href="/">Back to EuroPython 2027</a>' in page
+    assert '<link rel="stylesheet" href="/style.css">' in page
+    assert '<meta name="robots" content="noindex">' in page
+    assert '<canvas id="art" aria-hidden="true"></canvas>' in page
+    assert 'id="py-status"' in page
+
+
+def test_build_all_404_dragon_svg_matches_original(build_dir):
+    page = (build_dir / "404.html").read_bytes()
+    opening_tag = b'<script type="image/svg+xml" id="dragon-svg">'
+
+    start = page.index(opening_tag)
+    block = page[start : page.index(b"</script>", start) + len(b"</script>")] + b"\n"
+
+    # The dragon program samples its colours from this SVG, so it must stay byte-identical.
+    assert hashlib.sha256(block).hexdigest() == "4dffeab978f74a567994a219bdc2040fe6d0bcfc9b67135eb119a624a71c045b"
+
+
+def test_build_all_404_dragon_program_runs_under_cpython(build_dir, tmp_path):
+    page = (build_dir / "404.html").read_text()
+    start = page.index('<script type="mpy">') + len('<script type="mpy">')
+    program = tmp_path / "dragon.py"
+    program.write_text(page[start : page.index("</script>", start)])
+
+    result = subprocess.run([sys.executable, "-I", program], capture_output=True, text=True, timeout=30)
+
+    assert result.returncode == 0, result.stderr
+    assert "EuroPython 2027" in result.stdout
 
 
 def test_build_all_ics_has_conference_start(build_dir):

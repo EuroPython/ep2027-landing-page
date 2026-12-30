@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{# Served for any missing URL, such as /x/y/, so links and assets start at the site root. #}
+{% set is_404 = true %}
+{% set root = "/" %}
+{% block hero %}{% endblock %}
+{% block content %}
+<!-- ===== 404: the Wawel Dragon is a Python program that reads its own source and draws itself ===== -->
+<section class="not-found" aria-labelledby="not-found-title">
+  {% include "_partials/dragon_svg.html" %}
+  <canvas id="art" aria-hidden="true"></canvas>
+  <canvas id="fire" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="not-found-copy">
+      <p class="eyebrow">Error 404</p>
+      <h1 id="not-found-title">Page not found</h1>
+      <p class="hero-intro">The <strong>Wawel Dragon</strong> ate this page. EuroPython 2027 is still on: <strong>19–25 July in Kraków</strong>.</p>
+      <p>This dragon is the Python program that draws it. One statement, shaped like the dragon, runs in your browser on MicroPython. It reads its own source and paints it. Click it and it breathes fire while its flowers bloom.</p>
+      <div class="actions">
+        <a class="btn btn--red" href="{{ root }}">Back to EuroPython 2027</a>
+        <button class="btn btn--gold" id="breathe" type="button">Breathe fire</button>
+      </div>
+      <p id="py-status" aria-live="polite">Starting MicroPython…</p>
+    </div>
+  </div>
+</section>
+{% include "_partials/dragon_mpy.html" %}
+{% endblock %}

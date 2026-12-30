@@ -3,13 +3,14 @@
      ============================================================ -->
 <nav class="nav" aria-label="Sections">
   <div class="container">
-    <a class="brand" href="#top">#EP<span>2027</span><span class="visually-hidden"> – EuroPython 2027, back to top</span></a>
-    <ul class="plain">
-      <li><a href="#week">The week</a></li>
-      <li><a href="#venue">Venue</a></li>
-      <li><a href="#aid">Financial aid</a></li>
-      <li><a href="#sponsors">Sponsors</a></li>
+    <a class="brand" href="{{ root }}#top">#EP<span>2027</span><span class="visually-hidden"> – EuroPython 2027, back to top</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>Menu</button>
+    <ul class="plain" id="nav-links">
+      <li><a href="{{ root }}#week">The week</a></li>
+      <li><a href="{{ root }}#venue">Venue</a></li>
+      <li><a href="{{ root }}#aid">Financial aid</a></li>
+      <li><a href="{{ root }}#sponsors">Sponsors</a></li>
     </ul>
-    <a class="btn btn--solid" href="#tickets">Tickets</a>
+    <a class="btn btn--solid" href="{{ root }}#tickets">Tickets</a>
   </div>
 </nav>
