@@ -25,7 +25,10 @@ jobs:
         uses: astral-sh/setup-uv@v6
 
       - name: Install dependencies
-        run: uv sync
+        id: install
+        run: |
+          uv sync
+          echo "seconds=$SECONDS" >> "$GITHUB_OUTPUT"
 
       - name: Lint
         id: lint
@@ -54,49 +57,49 @@ jobs:
       - name: ssh keyscan
         run: ssh-keyscan "static.europython.eu" > ~/.ssh/known_hosts
 
-      - name: Build and upload preview
-        run: make preview
+      # Build and publish as separate steps so the PR comment can show both timings.
+      - name: Build
+        id: build
+        run: |
+          EP_PREVIEW=1 make build
+          echo "seconds=$SECONDS" >> "$GITHUB_OUTPUT"
+
+      - name: Publish preview
+        id: deploy
+        run: |
+          make -o build preview  # -o build: reuse the build above, don't rebuild
+          echo "seconds=$SECONDS" >> "$GITHUB_OUTPUT"
 
       - name: Get preview URL and export to env
         run: echo "PREVIEW_URL=$(make -s preview-url)" >> $GITHUB_ENV
 
-      - name: Update PR Comment
+      - name: Comment on PR
         if: always()
-        uses: actions/github-script@v7
         env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
           LINT: ${{ steps.lint.outcome }}
           TYPES: ${{ steps.types.outcome }}
           TESTS: ${{ steps.tests.outcome }}
+          INSTALL: ${{ steps.install.outputs.seconds }}
+          BUILD: ${{ steps.build.outputs.seconds }}
+          DEPLOY: ${{ steps.deploy.outputs.seconds }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        with:
-          script: |
-            const marker = "# Preview"; // also matches old "# Preview available" comments
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-            });
-            const existing = comments.find(c => c.body.includes(marker));
-            const env = process.env;
-            const checks = [["Lint", env.LINT], ["Type-check", env.TYPES], ["Tests", env.TESTS]];
-            const lines = checks.map(([name, outcome]) => (outcome === "success" ? "- ✅ " : "- ❌ ") + name);
-            const failed = checks.some(([, outcome]) => outcome !== "success");
-            const preview = env.PREVIEW_URL ? "**Preview:** " + env.PREVIEW_URL
-              : "**No preview:** " + (failed ? "checks failed." : "publish failed.");
-            const body = [marker, ...lines, "", preview, "", "[Run logs](" + env.RUN_URL + ") · last update " + new Date().toISOString()].join("\n");
+        run: |
+          gh pr comment "$PR" --edit-last --create-if-none --body-file - <<EOF
+          # Preview
 
-            if (existing) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: existing.id,
-                body,
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body,
-              });
-            }
+          ${PREVIEW_URL:-No preview}
+
+          ~~~text
+          Lint        $LINT
+          Type-check  $TYPES
+          Tests       $TESTS
+          Install     ${INSTALL:--} s
+          Build       ${BUILD:--} s
+          Deploy      ${DEPLOY:--} s
+          ~~~
+
+          [Run logs]($RUN_URL)
+          EOF
