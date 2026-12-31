@@ -1,4 +1,4 @@
-You're editing the static website in src folder.
+You're editing the static website in the src folder.
 You never edit index.html directly
 
 Keep the code as simple as possible
@@ -21,7 +21,7 @@ No advanced logic in Jinja, just calling functions, simple if statements and bas
 * Naming: booleans: is_, has_, can_ prefixes
 
 ### Style
-* Use functional and procedural style rather than object oriented
+* Use functional and procedural style rather than object-oriented
 * Prefer pure functions or procedures over complex objects with polymorphism
 * Use classes only for stateful resources, protocols, and data containers
 * Return early.
@@ -40,6 +40,6 @@ No advanced logic in Jinja, just calling functions, simple if statements and bas
 * Use pytest for testing
 * Use pytest.parametrize for variant cases, not copy-pasted tests
 * Use pytest fixtures for setup
-* Write tests in implicit given/when/then blocks, with empty line between each block.
+* Write tests in implicit given/when/then blocks, with an empty line between each block.
 * Test file mirrors source: src/app/foo.py -> src/tests/test_app/test_foo.py
 * Name tests test_<function>_<scenario>_<expected>: test_parse_header_empty_input_returns_none
