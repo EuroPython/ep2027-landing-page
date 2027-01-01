@@ -8,13 +8,10 @@ description:
 socials:
   linkedin: "https://www.linkedin.com/company/manychat"
   twitter: "https://x.com/Manychat_life"
-  github:
-  discord:
   youtube: "https://www.youtube.com/@manychat-engineering/"
   instagram: "https://www.instagram.com/manychat_life/"
 tier: Platinum
 page: true
-logo_padding: 20px 10px
 ---
 
 # About Manychat

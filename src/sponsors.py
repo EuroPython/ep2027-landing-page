@@ -40,8 +40,7 @@ class Sponsor(BaseModel):
     tier: str
     logo: str
     logo_path: Path
-    logo_padding: str | None = None
-    meta: str = ""
+    industry: str | None = None
     description: str | None = None
     socials: dict[str, str] = Field(default_factory=dict)
     body_html: str = ""
@@ -93,7 +92,6 @@ def _load_sponsor(index_md: Path) -> Sponsor:
     socials = {
         _SOCIAL_LABELS.get(k, k.title()): v.strip() for k, v in raw_socials.items() if isinstance(v, str) and v.strip()
     }
-    meta = " · ".join(v for k in ("industry", "location") if isinstance(v := data.get(k), str) and v.strip())
     body = parts[2].strip()
     sponsor = Sponsor.model_validate(
         {
@@ -101,7 +99,6 @@ def _load_sponsor(index_md: Path) -> Sponsor:
             "slug": slug,
             "logo": f"img/sponsors/{slug}{logo.suffix}",
             "logo_path": logo,
-            "meta": meta,
             "socials": socials,
             "body_html": _render_markdown(body) if body else "",
             "display": f"img/sponsors/{slug}-display{display.suffix}" if display else None,
