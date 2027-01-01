@@ -6,16 +6,24 @@
       <div class="section-head">
         <p class="label"><a class="label-link" href="#sponsors"># Sponsors</a></p>
         <h2 id="sp-h">Sponsors</h2>
-        <p>The wall is empty for now. Put your team in front of more than a thousand Python developers and help keep EuroPython affordable.</p>
+        <p>EuroPython wouldn't be such an affordable event without the help of the sponsors and partners. We'd like to thank all of them for their support.</p>
+        <p><strong>10% early bird discount</strong> available for contracts signed by 28 February 2027.</p>
         <div class="actions">
           <a class="btn btn--solid" href="https://drive.google.com/file/d/1M6HDWT_Xo9L-7tXlv9jRdsCjLnN_0As2/view?usp=sharing" target="_blank" rel="noopener">View the sponsorship brochure</a>
           <a class="btn btn--red" href="https://forms.gle/huqvQ7GHow5SW9seA" target="_blank" rel="noopener">Register interest</a>
         </div>
         <p class="sponsors-note">or reach out to us at <a href="mailto:sponsoring@europython.eu">sponsoring@europython.eu</a></p>
       </div>
-      <div class="slots" aria-hidden="true">
-        <div>Your logo here</div><div></div><div></div><div></div>
-        <div></div><div></div><div></div><div></div>
+{% for tier, sponsors in sponsor_tiers.items() %}
+      <div class="sponsor-tier">
+        <h3 class="label">{{ tier }}</h3>
+        <ul class="sponsor-logos plain">
+{% for s in sponsors %}
+          <li><a {% if s.has_page %}href="sponsor/{{ s.slug }}/"{% else %}href="{{ s.url }}" target="_blank" rel="noopener"{% endif %}><img src="{{ s.logo }}" alt="{{ s.name }}" loading="lazy"></a></li>
+{% endfor %}
+        </ul>
       </div>
+{% endfor %}
+      <p class="sponsor-note small">EuroPython 2026 booth slots sold out early - reserve yours soon!</p>
     </div>
   </section>
