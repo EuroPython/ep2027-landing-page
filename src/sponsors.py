@@ -1,6 +1,5 @@
 """Conference sponsors, loaded from content/sponsors/<slug>/index.md."""
 
-import re
 import shutil
 from pathlib import Path
 
@@ -12,25 +11,17 @@ TIERS = (
     "Keystone",
     "Diamond",
     "Platinum",
-    "Platinum X",
     "Gold",
     "Silver",
-    "Startups",
     "Bronze",
-    "Patron",
-    "Special Event",
     "Financial Aid",
-    "Supporters",
 )
 
 _SOCIAL_LABELS = {
     "linkedin": "LinkedIn",
     "twitter": "X / Twitter",
-    "github": "GitHub",
     "youtube": "YouTube",
 }
-_BARE_URL = re.compile(r"(?<![(<\"'=])(https?://[^\s<>)\"']+?)(?=[.,;:!?]?(?:\s|$))")
-_HEADING = re.compile(r"^(#{1,5}) ", re.MULTILINE)
 
 
 class Sponsor(BaseModel):
@@ -51,8 +42,6 @@ class Sponsor(BaseModel):
 
 def load_sponsors(root: Path) -> dict[str, list[Sponsor]]:
     """Load sponsors from <root>/<slug>/index.md, grouped in tier order."""
-    if not root.is_dir():
-        return {}
     sponsors = [_load_sponsor(p) for p in sorted(root.glob("*/index.md"))]
     by_tier: dict[str, list[Sponsor]] = {}
     for tier in TIERS:
@@ -63,8 +52,6 @@ def load_sponsors(root: Path) -> dict[str, list[Sponsor]]:
 
 def copy_sponsor_assets(tiers: dict[str, list[Sponsor]], out: Path) -> None:
     """Copy sponsor logos and display banners into out/img/sponsors/."""
-    if not tiers:
-        return
     dest = out / "img" / "sponsors"
     dest.mkdir(parents=True, exist_ok=True)
     for sponsors in tiers.values():
@@ -100,7 +87,7 @@ def _load_sponsor(index_md: Path) -> Sponsor:
             "logo": f"img/sponsors/{slug}{logo.suffix}",
             "logo_path": logo,
             "socials": socials,
-            "body_html": _render_markdown(body) if body else "",
+            "body_html": markdown.markdown(body) if body else "",
             "display": f"img/sponsors/{slug}-display{display.suffix}" if display else None,
             "display_path": display,
         }
@@ -116,10 +103,3 @@ def _find_image(folder: Path, stems: tuple[str, ...]) -> Path | None:
             if (path := folder / f"{stem}{ext}").is_file():
                 return path
     return None
-
-
-def _render_markdown(body: str) -> str:
-    # Shift headings down one level so the sponsor card owns the page's single <h1>.
-    shifted = _HEADING.sub(r"#\1 ", body)
-    linked = _BARE_URL.sub(r"<\1>", shifted)
-    return markdown.markdown(linked)

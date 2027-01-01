@@ -14,7 +14,7 @@ tier: Platinum
 page: true
 ---
 
-# About Manychat
+## About Manychat
 
 Manychat is a leading Chat Marketing platform. We enable businesses and creators
 to drive more sales and conversions on messaging apps, such as Instagram,
@@ -40,4 +40,4 @@ results and dazzle our customers. ⚡️
 
 🚀 Ready to make an impact in a new and fast-evolving market? Explore our job
 openings here on LinkedIn, or by visiting our careers page:
-https://careers.manychat.com/
+<https://careers.manychat.com/>
