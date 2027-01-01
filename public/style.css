@@ -96,6 +96,8 @@ strong{color:#fff}
 .section-head > p:not(.label,.status){margin:var(--s2) auto 0;color:var(--muted);font-size:var(--fs-lede)}
 .section-head .label{margin:0 0 var(--s2);max-width:none}
 .section-head .actions{justify-content:center;margin-top:var(--s4)}
+.section-head .sponsors-note{margin:var(--s3) auto 0;color:var(--muted);font-size:var(--fs-small)}
+.section-head .sponsors-note a{color:inherit}
 .section-head--start{text-align:left}
 .section-head--start > p:not(.label){margin-inline:0}
 .label{font:700 var(--fs-small)/var(--lh-body) var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
