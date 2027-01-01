@@ -8,7 +8,7 @@ description:
 socials:
   linkedin: "https://www.linkedin.com/company/manychat"
   twitter: "https://x.com/Manychat_life"
-  youtube: "https://www.youtube.com/@manychat-engineering/"
+  youtube: "https://www.youtube.com/@manychat"
   instagram: "https://www.instagram.com/manychat_life/"
 tier: Platinum
 page: true
