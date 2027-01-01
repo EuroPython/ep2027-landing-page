@@ -22,14 +22,16 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       # Freeze GIT_VERSION and TIMESTAMP so later make calls and the comment agree.
       - name: Set build version
         run: make -s version >> "$GITHUB_ENV"
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@v6.8.0
 
       - name: Install dependencies
         id: install
@@ -78,7 +80,7 @@ jobs:
           echo "seconds=$SECONDS" >> "$GITHUB_OUTPUT"
 
       - name: Get preview URL and export to env
-        run: echo "PREVIEW_URL=$(make -s preview-url)" >> $GITHUB_ENV
+        run: echo "PREVIEW_URL=$(make -s preview-url)" >> "$GITHUB_ENV"
 
       - name: Comment on PR
         if: always()
