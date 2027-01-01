@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% set root = "/" %}
+{% set page_title = sponsor.name ~ " – " ~ sponsor.tier ~ " Sponsor" %}
+{% set page_description = sponsor.description %}
+{% set page_path = "sponsor/" ~ sponsor.slug ~ "/" %}
+{% block hero %}{% endblock %}
+{% block content %}
+<section class="section sponsor-page" aria-labelledby="sponsor-h">
+  <div class="container stack">
+    <p class="label"><a class="label-link" href="{{ root }}#sponsors">← All sponsors</a></p>
+{% if sponsor.display %}
+    <img class="sponsor-banner" src="{{ root }}{{ sponsor.display }}" alt="{{ sponsor.name }}">
+{% endif %}
+    <div class="sponsor-layout">
+      <aside class="card sponsor-card">
+        <div class="sponsor-card-logo">
+          <img src="{{ root }}{{ sponsor.logo }}" alt="{{ sponsor.name }}"{% if sponsor.logo_padding %} style="padding:{{ sponsor.logo_padding }}"{% endif %}>
+        </div>
+        <p class="label">{{ sponsor.tier }} Sponsor</p>
+        <h1 id="sponsor-h">{{ sponsor.name }}</h1>
+{% if sponsor.meta %}
+        <p class="small">{{ sponsor.meta }}</p>
+{% endif %}
+{% if sponsor.description %}
+        <p>{{ sponsor.description }}</p>
+{% endif %}
+        <a class="btn btn--solid" href="{{ sponsor.url }}" target="_blank" rel="noopener">Visit website</a>
+{% if sponsor.socials %}
+        <ul class="sponsor-socials plain">
+{% for label, href in sponsor.socials.items() %}
+          <li><a href="{{ href }}" target="_blank" rel="noopener">{{ label }}</a></li>
+{% endfor %}
+        </ul>
+{% endif %}
+      </aside>
+      <div class="sponsor-body">
+        {{ sponsor.body_html | safe }}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

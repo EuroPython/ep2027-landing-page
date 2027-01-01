@@ -10,6 +10,7 @@ from jinja2 import Environment, FileSystemLoader
 from config import load_config
 from partners import load_partners
 from reels import load_reels
+from sponsors import copy_sponsor_assets, load_sponsors
 from structured_data import event_json_ld
 from testimonials import load_testimonials
 
@@ -18,15 +19,23 @@ CONTENT = ROOT / "src" / "content"
 
 
 def build_all(out: Path = ROOT / "build") -> None:
-    """Copy public/ into out/ and render the home and 404 pages into out/."""
+    """Copy public/ into out/ and render the home, 404, and sponsor pages into out/."""
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(ROOT / "public", out)
+    sponsor_tiers = load_sponsors(CONTENT / "sponsors")
+    copy_sponsor_assets(sponsor_tiers, out)
     (out / "index.html").write_text(render("pages/index.html"))
     (out / "404.html").write_text(render("pages/404.html"))
+    for sponsors in sponsor_tiers.values():
+        for sponsor in sponsors:
+            if sponsor.has_page:
+                page_dir = out / "sponsor" / sponsor.slug
+                page_dir.mkdir(parents=True, exist_ok=True)
+                (page_dir / "index.html").write_text(render("pages/sponsor.html", sponsor=sponsor))
     print(f"built {out}")
 
 
-def render(template: str) -> str:
+def render(template: str, **context: object) -> str:
     """Render one template, page or partial, with the page data."""
     env = Environment(
         loader=FileSystemLoader(ROOT / "src" / "templates"),
@@ -43,10 +52,12 @@ def render(template: str) -> str:
         event_json_ld=event_json_ld(config),
         testimonials=load_testimonials(CONTENT / "testimonials.toml"),
         partners=load_partners(CONTENT / "partners.toml"),
+        sponsor_tiers=load_sponsors(CONTENT / "sponsors"),
         day_reel=reels["day"],
         night_reel=reels["night"],
         git_version=os.environ.get("GIT_VERSION", "unknown"),
         build_timestamp=os.environ.get("TIMESTAMP", "unknown"),
+        **context,
     )
 
 

@@ -13,6 +13,7 @@ socials:
   youtube: "https://www.youtube.com/@manychat-engineering/"
   instagram: "https://www.instagram.com/manychat_life/"
 tier: Platinum
+page: true
 logo_padding: 20px 10px
 ---
 
@@ -29,7 +30,7 @@ Our global team of 350+ people is located around international offices in
 Austin, Barcelona, Yerevan, São Paulo, and Amsterdam. 🌏
 
 Founded in 2016, we still embrace a startup work culture — making fast
-decisions, setting ambitions goals, fostering open feedback and transparency. We
+decisions, setting ambitious goals, fostering open feedback and transparency. We
 think big and win together. 🏆
 
 We value our team, offering competitive compensation and benefits, and a hybrid

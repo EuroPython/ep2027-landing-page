@@ -12,6 +12,7 @@ from PIL import Image
 from build import CONTENT, ROOT, build_all, render
 from config import load_config
 from reels import load_reels
+from sponsors import load_sponsors
 
 # Expected page order. hero and footer carry #top and #footer-title instead of a section id.
 _SECTION_IDS = [
@@ -59,6 +60,19 @@ def test_build_all_default_writes_page_css_and_js(build_dir):
     assert "<script>" not in page
     assert css.strip()
     assert js.strip()
+
+
+def test_build_all_sponsor_pages_render_for_page_enabled_sponsors(build_dir, html):
+    page_sponsors = [s for group in load_sponsors(CONTENT / "sponsors").values() for s in group if s.has_page]
+
+    assert page_sponsors
+    for sponsor in page_sponsors:
+        page = (build_dir / "sponsor" / sponsor.slug / "index.html").read_text()
+        assert f'href="sponsor/{sponsor.slug}/"' in html
+        assert '<link rel="stylesheet" href="/style.css">' in page
+        assert f'<link rel="canonical" href="https://ep2027.europython.eu/sponsor/{sponsor.slug}/">' in page
+        if sponsor.display:
+            assert (build_dir / sponsor.display).is_file()
 
 
 def test_build_all_404_links_home_from_site_root(build_dir):
